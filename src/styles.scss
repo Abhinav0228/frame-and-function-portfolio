@@ -1,0 +1,105 @@
+/* Global tokens and base. Section styles live next to each section component. */
+:root {
+  /* Neutrals + one accent (Cobalt, from the blue tile in the real logo). See DESIGN_PLAN.md. */
+  --paper: #F3F3F0;      /* porcelain: light sections */
+  --paper-2: #E9E9E5;
+  --white: #FFFFFF;
+  --night: #111214;      /* ink: dark sections + text */
+  --night-2: #1B1C1F;
+  --ink: #111214;
+  --ink-soft: #5C5F66;
+  --line: #DEDED9;
+  --mist: #A3A6AD;       /* secondary text on dark */
+  --accent: #2A44E8;     /* cobalt */
+  --accent-ink: #1B2FB8; /* cobalt, pressed / text on light */
+  --accent-soft: #8D9CFF;/* cobalt, lightened: italic accents on dark */
+  --dark: #0C0C0F;       /* night: hero, websites, footer */
+  --dark-2: #16171B;     /* raised panels on dark */
+  --line-dark: rgba(255, 255, 255, .1);
+  /* Monochrome film grain (SVG noise), used on dark sections at low opacity. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  --f-display: 'Geist Variable', 'Geist', system-ui, sans-serif;
+  --f-voice: 'Instrument Serif', Georgia, serif;
+  --f-body: 'Geist Variable', 'Geist', system-ui, sans-serif;
+
+  --gutter: clamp(20px, 4vw, 56px);
+  --max: 1360px;
+  --ease: cubic-bezier(.2, .7, .1, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+h1, h2, h3, p { margin: 0; }
+p { text-wrap: pretty; }
+h1, h2, h3, h4 { text-wrap: balance; }
+::selection { background: var(--accent); color: #fff; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* Section heading: heavy grotesk, tight; the serif "voice" line sits under it. */
+.h-display {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: clamp(44px, 7vw, 108px);
+  line-height: .95;
+  letter-spacing: -0.05em;
+}
+.voice {
+  font-family: var(--f-voice);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Pill button used across the page. */
+.btn {
+  --bg: var(--night); --fg: #fff;
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 16px 26px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--bg); color: var(--fg);
+  font-family: var(--f-display); font-weight: 500; font-size: 16px; letter-spacing: -0.01em;
+  text-decoration: none; cursor: pointer;
+  transition: transform .35s var(--ease), background .3s;
+  will-change: transform;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn--accent { --bg: var(--accent); }
+.btn--light { --bg: #fff; --fg: var(--ink); }
+.btn--ghost.btn--on-dark { --fg: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.4); }
+.btn--ghost.btn--on-dark:hover { box-shadow: inset 0 0 0 1.5px #fff; }
+
+/* Film grain overlay for dark sections: add class="grain" to a positioned section. */
+.grain { position: relative; isolation: isolate; }
+.grain::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: var(--grain); background-size: 220px 220px; opacity: .06;
+}
+.btn--ghost { --bg: transparent; --fg: var(--ink); box-shadow: inset 0 0 0 1.5px currentColor; }
+.btn .dot { width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 65%, #fff); }
+.btn--accent .dot, .btn .dot--light { background: #fff; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

@@ -1,0 +1,12 @@
+/dist
+/node_modules
+/.angular/cache
+.vercel
+.env*
+.DS_Store
+Thumbs.db
+
+# Local only
+_to_delete/
+.commit-schedule/
+*.tar.gz
