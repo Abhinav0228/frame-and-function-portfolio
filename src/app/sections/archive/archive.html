@@ -1,0 +1,24 @@
+<section id="archive" aria-labelledby="arc-title">
+  <div class="arc" [class.is-static]="isStatic()">
+    <div class="arc__head">
+      <h2 class="arc__title" id="arc-title">Visual<br>Archive</h2>
+      <p class="arc__sub voice">Product posters built on real photos, with type that sells the mood.</p>
+    </div>
+
+    <div class="arc__stage">
+      @for (p of posters; track p.src) {
+        <figure class="arc__poster" [attr.data-cursor]="p.name">
+          <img [src]="p.src" [alt]="p.name + ' poster, ' + p.kind" width="720" height="900" loading="lazy" decoding="async">
+          <figcaption class="arc__cap">{{ p.name }}<span>{{ p.kind }}</span></figcaption>
+        </figure>
+      }
+    </div>
+
+    <p class="arc__now" aria-hidden="true">
+      <span class="arc__now-count">01 of {{ posters.length }}</span>
+      <span class="arc__now-name">{{ posters[0].name }}</span>
+      <span class="arc__now-kind">{{ posters[0].kind }}</span>
+    </p>
+    <p class="arc__note">These brands are concepts, made to show the craft. Send a photo of your product and it gets the same finish.</p>
+  </div>
+</section>

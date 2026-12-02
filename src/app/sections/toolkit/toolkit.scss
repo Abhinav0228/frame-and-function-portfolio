@@ -1,0 +1,30 @@
+.tk { background: var(--night); color: #fff; padding: clamp(60px, 8vw, 120px) 0 48px; overflow: hidden; position: relative; }
+/* Dot grid, faded in from the top with a single-colour mask (no hues). */
+.tk::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(255,255,255,.08) 1.2px, transparent 1.2px);
+  background-size: 26px 26px; mask-image: linear-gradient(180deg, transparent, #000 40%);
+}
+.tk__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; position: relative; }
+.tk__lead { font-size: clamp(17px, 1.5vw, 20px); color: var(--mist); max-width: 40ch; }
+.tk__lead .voice { display: block; margin-top: 6px; font-size: 1.3em; line-height: 1.15; color: #fff; }
+
+.tk__floor { position: relative; height: clamp(380px, 33vw, 470px); margin-top: clamp(16px, 2vw, 32px); }
+.tk__tile {
+  position: absolute; left: var(--l); bottom: var(--b); width: clamp(96px, 9.4vw, 140px); aspect-ratio: 1; border-radius: 26%;
+  background: #fff;
+  box-shadow: 0 30px 40px -20px rgba(0,0,0,.7), inset 0 -5px 0 rgba(17,18,20,.07);
+  display: grid; place-content: center; justify-items: center; gap: 10px; cursor: grab; touch-action: none;
+  user-select: none;
+}
+.tk__tile:active { cursor: grabbing; }
+.tk__logo { width: clamp(36px, 3.6vw, 54px); height: clamp(36px, 3.6vw, 54px); object-fit: contain; pointer-events: none; }
+.tk__name.sr-only { position: absolute; }
+.tk__name { font-size: clamp(11px, .95vw, 13px); font-weight: 600; color: var(--ink); white-space: nowrap; }
+
+@media (max-width: 700px) {
+  .tk__floor { height: 500px; }
+  .tk__tile { width: 21vw; left: var(--lm); bottom: var(--bm); gap: 6px; }
+  .tk__logo { width: 8.5vw; height: 8.5vw; }
+  .tk__name { font-size: 10px; }
+}

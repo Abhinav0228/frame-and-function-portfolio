@@ -1,0 +1,34 @@
+<section class="rl grain" id="reels" aria-labelledby="rl-title">
+  <div class="rl__pin">
+    <div class="rl__track">
+      <div class="rl__intro">
+        <h2 class="h-display" id="rl-title">Reels that<br>hold attention</h2>
+        <p class="rl__lead voice">Cut on every word, captions on the beat, text tucked behind the speaker.</p>
+        <p class="rl__body">You film on your phone; I turn it into a reel that looks produced, with tight cuts, animated captions, clean sound and titles in your brand style. These are short loops from real reels.</p>
+      </div>
+
+      <!-- On desktop this list is "display: contents", so its phones join the pinned horizontal track.
+           On phones it becomes its own swipe carousel below the intro. -->
+      <div class="rl__list" (scroll)="onSwipe($event)">
+        @for (r of reels; track r.video) {
+          <figure class="rl__item">
+            <div class="rl__phone" data-cursor="Play">
+              <video [src]="r.video" [poster]="r.still" muted loop playsinline preload="none"
+                     [attr.aria-label]="r.client + ' reel: ' + r.what"></video>
+              <span class="rl__notch" aria-hidden="true"></span>
+            </div>
+            <figcaption>
+              <strong>{{ r.client }}</strong>
+              <span>{{ r.what }}</span>
+            </figcaption>
+          </figure>
+        }
+      </div>
+
+      <div class="rl__cue" aria-hidden="true">
+        <span class="rl__dots">@for (r of reels; track r.video; let i = $index) {<i [class.on]="i === active()"></i>}</span>
+        <span>Swipe for more reels</span>
+      </div>
+    </div>
+  </div>
+</section>

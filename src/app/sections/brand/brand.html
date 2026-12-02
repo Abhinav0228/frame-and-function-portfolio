@@ -1,0 +1,32 @@
+<section class="br" id="social" aria-labelledby="br-title">
+  <div class="wrap br__grid">
+    <div class="br__copy">
+      <h2 class="h-display" id="br-title">A feed that looks like one brand</h2>
+      <p class="br__lead voice">The studio's own launch shows how it works: one identity carried across posts, cards, signage and the grid.</p>
+      <p class="br__body">Your page gets the same care. The grid is planned a month ahead, posts and stories come from one set of templates, captions are written for you, and everything goes out on schedule while you run the business.</p>
+      <a class="btn" [href]="site.instagram" target="_blank" rel="noopener"><span class="dot"></span>Follow {{ site.instagramHandle }}</a>
+    </div>
+
+    <div class="br__phone" aria-label="Instagram feed preview for Frame & Function" role="img">
+      <div class="br__screen">
+        <div class="br__profile">
+          <img [src]="site.logoTile" alt="" width="44" height="44">
+          <div><b>frame_and_function_</b><span>Design + code studio</span></div>
+        </div>
+        <div class="br__feed">
+          <div class="br__feed-track">
+            @for (p of feed; track $index) { <img [src]="p.src" alt="" loading="lazy" width="720" height="900"> }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="br__fan" aria-label="Frame & Function brand pieces">
+    @for (b of brand; track b.src) {
+      <figure class="br__card" [attr.data-cursor]="b.name">
+        <img [src]="b.src" [alt]="'Frame & Function ' + b.name.toLowerCase()" loading="lazy" width="720" height="900">
+      </figure>
+    }
+  </div>
+</section>

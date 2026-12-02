@@ -1,0 +1,44 @@
+.rl { background: var(--night); color: #fff; position: relative; }
+.rl__pin { height: 100svh; display: flex; align-items: center; overflow: hidden; }
+.rl__track { display: flex; align-items: center; gap: clamp(28px, 3.4vw, 56px); padding-inline: var(--gutter); will-change: transform; }
+
+.rl__intro { flex: 0 0 min(520px, 80vw); }
+.rl__intro .h-display { font-size: clamp(48px, 6vw, 96px); }
+.rl__lead { margin-top: 22px; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.15; color: #fff; max-width: 20ch; }
+.rl__body { margin-top: 18px; color: var(--mist); max-width: 40ch; font-size: 16px; }
+
+.rl__item { flex: 0 0 auto; margin: 0; }
+.rl__phone {
+  position: relative; width: clamp(220px, 19vw, 290px); aspect-ratio: 9/16;
+  border-radius: 36px; padding: 9px;
+  background: #232428;
+  box-shadow: 0 50px 80px -30px rgba(0,0,0,.7), inset 0 0 0 1px rgba(255,255,255,.14);
+}
+.rl__phone video { width: 100%; height: 100%; object-fit: cover; border-radius: 28px; background: #000; }
+.rl__notch { position: absolute; top: 18px; left: 50%; width: 72px; height: 20px; margin-left: -36px; border-radius: 999px; background: #0C0C0E; }
+.rl__item figcaption { margin-top: 20px; display: grid; gap: 2px; }
+.rl__item strong { font-family: var(--f-display); font-weight: 600; font-size: 20px; letter-spacing: -0.03em; }
+.rl__item span { font-family: var(--f-voice); font-style: italic; font-size: 19px; color: var(--mist); }
+
+.rl__list { display: contents; }
+.rl__cue { display: none; }
+
+/* Phones, and anyone who prefers reduced motion: a plain swipe carousel instead of the pinned track. */
+@media (max-width: 860px), (prefers-reduced-motion: reduce) {
+  .rl { padding: 96px 0 80px; }
+  .rl__pin { height: auto; display: block; }
+  .rl__track { display: block; padding: 0; }
+  .rl__intro { padding-inline: var(--gutter); }
+  .rl__list {
+    display: flex; gap: 20px; margin-top: 44px; padding: 0 var(--gutter) 8px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+    scrollbar-width: none; overscroll-behavior-x: contain;
+  }
+  .rl__list::-webkit-scrollbar { display: none; }
+  .rl__item { flex: 0 0 auto; scroll-snap-align: start; }
+  .rl__phone { width: min(62vw, 300px); }
+  .rl__cue { display: flex; align-items: center; gap: 14px; margin-top: 22px; padding-inline: var(--gutter); font-size: 15px; color: var(--mist); }
+  .rl__dots { display: flex; gap: 6px; }
+  .rl__dots i { width: 6px; height: 6px; border-radius: 999px; background: rgba(255,255,255,.28); transition: width .3s var(--ease), background .3s; }
+  .rl__dots i.on { width: 20px; background: #fff; }
+}
