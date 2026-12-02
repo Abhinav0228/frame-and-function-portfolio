@@ -1,0 +1,99 @@
+<section class="pr" id="process" aria-labelledby="pr-title">
+  <div class="pr__stage">
+    <div class="wrap pr__in">
+      <header class="pr__head">
+        <h2 class="pr__title" id="pr-title">How a project <span class="voice">runs</span></h2>
+        <p class="pr__note">One point of contact from the first call to launch day, and after it.</p>
+      </header>
+
+      <!-- Progress rail (desktop story only). -->
+      <ol class="pr__rail" aria-hidden="true">
+        @for (s of steps; track s.title; let i = $index) {
+          <li [style.--c]="s.ink"><span class="pr__node"></span><span class="pr__rlabel">{{ s.title }}</span></li>
+        }
+        <span class="pr__fill"></span>
+      </ol>
+
+      <ol class="pr__steps">
+        @for (s of steps; track s.title; let i = $index) {
+          <li class="pr__step" [style.--acc]="s.accent" [style.--ink]="s.ink" [style.--t1]="s.dark" [style.--t2]="s.light">
+            <div class="pr__copy">
+              <p class="pr__num" aria-hidden="true">0{{ i + 1 }}</p>
+              <p class="pr__of">Step {{ i + 1 }} of {{ steps.length }}</p>
+              <h3 class="pr__name">{{ s.title }}</h3>
+              <p class="pr__text">{{ s.text }}</p>
+            </div>
+
+            <div class="pr__panel grain" aria-hidden="true">
+              @switch (i) {
+                @case (0) {
+                  <div class="a1">
+                    <div class="a1__card">
+                      <p class="a1__head"><span class="a1__dot"></span>Project brief</p>
+                      <p class="a1__sub">First call, 30 minutes</p>
+                      <ul class="a1__list">
+                        @for (q of briefQs; track q) {
+                          <li><span class="a1__box"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" /></svg></span><span class="a1__q">{{ q }}</span></li>
+                        }
+                      </ul>
+                    </div>
+                    <p class="a1__sent"><svg viewBox="0 0 16 16"><path d="M2 8l12-5-4 11-2.5-4.5z" /></svg>Plan and quote sent</p>
+                  </div>
+                }
+                @case (1) {
+                  <div class="a2">
+                    <div class="a2__board">
+                      <span class="a2__b a2__nav"></span>
+                      <span class="a2__b a2__hero"><img src="work/posters/04-petal-lab.webp" alt="" width="720" height="900" loading="lazy"></span>
+                      <span class="a2__b a2__h1"></span>
+                      <span class="a2__b a2__h2"></span>
+                      <span class="a2__b a2__btn"></span>
+                      <span class="a2__b a2__c1"></span>
+                      <span class="a2__b a2__c2"></span>
+                      <span class="a2__b a2__c3"></span>
+                    </div>
+                    <div class="a2__side">
+                      <div class="a2__sw">@for (c of swatches; track c) {<span [style.background]="c"></span>}</div>
+                      <p class="a2__type"><span class="voice">Aa</span><span>Aa</span></p>
+                    </div>
+                  </div>
+                }
+                @case (2) {
+                  <div class="a3">
+                    <div class="a3__ed">
+                      <p class="a3__tabs"><span>hero.ts</span><span>hero.html</span></p>
+                      <ol class="a3__code">
+                        @for (l of code; track $index) { <li><span class="a3__ln">@for (t of l; track $index) {<span [class]="t.c ? 'tk-' + t.c : ''">{{ t.t }}</span>}</span></li> }
+                      </ol>
+                    </div>
+                    <div class="a3__tl">
+                      <img class="a3__mon" src="work/reels/klara.jpg" alt="" width="432" height="768" loading="lazy">
+                      <div class="a3__tracks">
+                        <div class="a3__track"><span class="a3__clip" style="--w:26%"></span><span class="a3__clip" style="--w:34%"></span><span class="a3__clip" style="--w:22%"></span></div>
+                        <div class="a3__track a3__track--b"><span class="a3__clip" style="--w:40%"></span><span class="a3__clip" style="--w:30%"></span></div>
+                        <div class="a3__track a3__track--c"><span class="a3__clip" style="--w:70%"></span></div>
+                        <span class="a3__head"></span>
+                      </div>
+                    </div>
+                  </div>
+                }
+                @default {
+                  <div class="a4">
+                    <div class="a4__browser">
+                      <p class="a4__bar"><i></i><i></i><i></i><span>balcaohomes.in</span><b class="a4__live"><span></span>Live</b></p>
+                      <img src="work/web/balcao-home.webp" alt="" width="1440" height="900" loading="lazy">
+                    </div>
+                    <p class="a4__toast"><span class="a4__tick"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" /></svg></span>Site is live</p>
+                    <ul class="a4__chips">
+                      <li>Files handed over</li><li>Changes on request</li><li>Support after launch</li>
+                    </ul>
+                  </div>
+                }
+              }
+            </div>
+          </li>
+        }
+      </ol>
+    </div>
+  </div>
+</section>

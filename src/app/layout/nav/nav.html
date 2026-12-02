@@ -1,0 +1,25 @@
+<header class="nav" [class.is-hidden]="hidden()" [class.is-open]="open()">
+  <a class="nav__brand" href="#top" (click)="go($event, '#top')" aria-label="Back to top">
+    <img [src]="site.logo" width="38" height="38" alt="">
+    <span class="nav__name">{{ site.studio }} <span class="nav__studio">by {{ site.name }} {{ site.surname }}</span></span>
+  </a>
+
+  <nav class="nav__links" aria-label="Sections">
+    @for (l of links; track l.id) {
+      <a [href]="l.id" (click)="go($event, l.id)">{{ l.label }}</a>
+    }
+  </nav>
+
+  <a class="btn btn--accent nav__cta" href="#contact" (click)="go($event, '#contact')"><span class="dot"></span>Start a project</a>
+
+  <button class="nav__burger" type="button" (click)="toggle()" [attr.aria-expanded]="open()" aria-controls="mnav">
+    <span></span><span></span><span class="sr-only">{{ open() ? 'Close menu' : 'Menu' }}</span>
+  </button>
+</header>
+
+<div class="mnav" id="mnav" [class.is-open]="open()" [attr.inert]="open() ? null : ''">
+  @for (l of links; track l.id) {
+    <a [href]="l.id" (click)="go($event, l.id)">{{ l.label }}</a>
+  }
+  <a [href]="'#contact'" (click)="go($event, '#contact')">Start a project</a>
+</div>

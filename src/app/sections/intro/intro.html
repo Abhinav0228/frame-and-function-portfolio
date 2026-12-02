@@ -1,0 +1,47 @@
+<section class="intro" id="about" aria-labelledby="intro-title">
+  <div class="wrap intro__grid">
+    <h2 class="sr-only" id="intro-title">About the studio</h2>
+    <p class="intro__text">
+      @for (t of tokens; track $index) {<span class="intro__w" [class.voice]="t.italic">{{ t.text }}</span>}
+    </p>
+
+    <!-- Studio card: the useful facts a client looks for, without repeating the work shown elsewhere. -->
+    <aside class="intro__card" aria-label="Studio details">
+      <div class="intro__card-head">
+        <img [src]="site.logoTile" alt="" width="48" height="48">
+        <div>
+          <p class="intro__studio">{{ site.studio }}</p>
+          <p class="intro__by">Design + code studio by {{ site.name }} {{ site.surname }}</p>
+        </div>
+      </div>
+
+      <div class="intro__time">
+        <p class="intro__clock"><span>{{ time() }}</span> <small>IST</small></p>
+        <p class="intro__where">{{ site.city }}, India. Working with clients anywhere.</p>
+      </div>
+
+      <p class="intro__jump">Jump to the work</p>
+      <ul class="intro__crafts">
+        @for (c of crafts; track c.label) {
+          <li><a [href]="c.href" (click)="go($event, c.href)"><span class="intro__dot" [style.background]="c.color"></span>{{ c.label }}</a></li>
+        }
+      </ul>
+
+    </aside>
+  </div>
+
+  <!-- Client names drift slowly; hover pauses, the name in the middle brightens. -->
+  <div class="intro__band">
+    <p class="intro__label wrap">Recent clients</p>
+    <div class="intro__row">
+      <div class="intro__marquee">
+        <ul class="intro__names">
+          @for (c of clients; track c) { <li>{{ c }}</li> }
+        </ul>
+        <ul class="intro__names" aria-hidden="true">
+          @for (c of clients; track c) { <li>{{ c }}</li> }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

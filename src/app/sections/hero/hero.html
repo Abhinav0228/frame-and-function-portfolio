@@ -1,0 +1,64 @@
+<section class="hero grain" id="top" aria-labelledby="hero-title">
+  <span class="hero__bloom" aria-hidden="true"></span>
+
+  <div class="hero__in">
+    <div class="hero__copy">
+      <p class="hero__who">
+        <img [src]="site.logo" width="36" height="36" alt="">
+        <span><strong>{{ site.name }} {{ site.surname }}</strong>, {{ site.studio }}</span>
+      </p>
+      <h1 class="hero__title" id="hero-title">
+        <span class="hero__ln"><span>Your business,</span></span>
+        <span class="hero__ln"><span>looking as good</span></span>
+        <span class="hero__ln"><span>as it <em class="voice">really is.</em></span></span>
+      </h1>
+      <p class="hero__lead">Websites, product posters, edited reels and social media, designed and built by one studio in {{ site.city }}.</p>
+    </div>
+
+    <!-- The wall of real work. Purely visual, so it's hidden from screen readers. -->
+    <div class="hero__wall" aria-hidden="true">
+      <div class="hero__plane">
+        @for (col of columns; track $index; let c = $index) {
+          <div class="hero__col" [class.hero__col--rev]="c === 1">
+            @for (pass of [0, 1]; track pass) {
+              @for (w of col; track $index) {
+                @switch (w.t) {
+                  @case ('reel') {
+                    <div class="hero__card hero__card--reel">
+                      <video [src]="w.video" [poster]="w.src" muted loop playsinline preload="none"></video>
+                    </div>
+                  }
+                  @case ('web') {
+                    <div class="hero__card hero__card--web"><span class="hero__bar"><i></i><i></i><i></i></span><img [src]="w.src" alt="" width="1440" height="900" loading="lazy"></div>
+                  }
+                  @default {
+                    <div class="hero__card"><img [src]="w.src" alt="" width="720" height="900" loading="lazy"></div>
+                  }
+                }
+              }
+            }
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Phones: one horizontal marquee row between the headline and the buttons. -->
+    <div class="hero__row" aria-hidden="true">
+      <div class="hero__rowtrack">
+        @for (pass of [0, 1]; track pass) {
+          @for (w of row; track $index) {
+            <div class="hero__card" [class.hero__card--web]="w.t === 'web'"><img [src]="w.src" alt="" loading="lazy" [attr.width]="w.t === 'web' ? 1440 : 720" [attr.height]="900"></div>
+          }
+        }
+      </div>
+    </div>
+
+    <div class="hero__act">
+      <div class="hero__actions">
+        <a class="btn btn--accent" href="#contact" (click)="go($event, '#contact')"><span class="dot"></span>Start a project</a>
+        <a class="btn btn--ghost btn--on-dark" href="#websites" (click)="go($event, '#websites')">See the work</a>
+      </div>
+      <p class="hero__status"><span class="hero__live" aria-hidden="true"></span>{{ site.status }}</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,65 @@
+.intro { padding: clamp(100px, 14vw, 190px) 0 clamp(70px, 9vw, 120px); background: var(--paper); overflow: hidden; }
+
+/* Statement on the left, studio card on the right, bottoms aligned. */
+.intro__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); gap: clamp(40px, 6vw, 110px); align-items: center; }
+.intro__text {
+  font-family: var(--f-display); font-weight: 500;
+  font-size: clamp(34px, 4.4vw, 72px); line-height: 1.06; letter-spacing: -0.045em;
+  max-width: 19ch; text-wrap: balance;
+}
+.intro__w { white-space: pre-wrap; }
+.intro__w.voice { color: var(--accent); font-weight: 400; letter-spacing: -0.02em; }
+
+/* Studio card */
+.intro__card {
+  background: var(--white); border-radius: 28px; padding: 26px 26px 24px;
+  box-shadow: 0 40px 80px -48px rgba(17, 18, 20, .45), inset 0 0 0 1px rgba(17, 18, 20, .06);
+}
+.intro__card-head { display: flex; align-items: center; gap: 14px; }
+.intro__card-head img { width: 48px; height: 48px; border-radius: 14px; }
+.intro__studio { font-weight: 600; font-size: 18px; letter-spacing: -0.02em; line-height: 1.2; }
+.intro__by { font-size: 14px; color: var(--ink-soft); line-height: 1.35; }
+
+.intro__time { margin-top: 24px; padding: 18px 0; border-block: 1px solid var(--line); }
+.intro__clock { font-weight: 500; font-size: 44px; line-height: 1; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+.intro__clock small { font-size: 15px; font-weight: 500; letter-spacing: 0; color: var(--ink-soft); margin-left: 4px; }
+.intro__where { margin-top: 8px; font-size: 14px; color: var(--ink-soft); }
+
+.intro__jump { margin-top: 18px; font-size: 13px; color: var(--ink-soft); }
+.intro__crafts { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 2px; }
+.intro__crafts a {
+  display: flex; align-items: center; gap: 12px; padding: 9px 10px; margin-inline: -10px; border-radius: 12px;
+  text-decoration: none; font-weight: 500; font-size: 16px; letter-spacing: -0.01em;
+  transition: background .25s, transform .35s var(--ease);
+}
+.intro__crafts a:hover { background: var(--paper); transform: translateX(4px); }
+.intro__dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+
+
+/* Client band: names drift slowly. Hover pauses. */
+.intro__band { margin-top: clamp(64px, 8vw, 110px); padding: 26px 0 30px; border-block: 1px solid var(--line); overflow: hidden; }
+.intro__label { font-size: 15px; color: var(--ink-soft); margin-bottom: 14px; }
+.intro__row { overflow: hidden; }
+.intro__marquee { display: flex; width: max-content; animation: band 60s linear infinite; }
+.intro__row:hover .intro__marquee { animation-play-state: paused; }
+@keyframes band { to { transform: translateX(-50%); } }
+.intro__names { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; flex: none; }
+.intro__names li {
+  display: flex; align-items: center; gap: clamp(28px, 3.4vw, 56px); padding-right: clamp(28px, 3.4vw, 56px);
+  font-weight: 500; font-size: clamp(30px, 4.2vw, 64px); letter-spacing: -0.05em; line-height: 1.1; color: #7A7B75; white-space: nowrap;
+  transition: color .4s;
+}
+.intro__names li:hover, .intro__names li.is-lit { color: var(--ink); }
+.intro__names li::after { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); opacity: .55; }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro__marquee { width: auto; animation: none; padding-inline: var(--gutter); }
+  .intro__names { flex: 1 1 100%; min-width: 0; flex-wrap: wrap; row-gap: 10px; }
+  .intro__names[aria-hidden] { display: none; }
+  .intro__names li:last-child::after { display: none; }
+  .intro__crafts a:hover { transform: none; }
+}
+@media (max-width: 900px) {
+  .intro__grid { grid-template-columns: minmax(0, 1fr); }
+  .intro__card { max-width: 440px; }
+}
