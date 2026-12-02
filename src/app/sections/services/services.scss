@@ -1,0 +1,55 @@
+.svc { padding: clamp(80px, 10vw, 140px) 0 clamp(100px, 12vw, 180px); background: var(--paper); overflow: hidden; }
+.svc__title { text-align: center; }
+.svc__sub { text-align: center; font-size: clamp(18px, 1.6vw, 22px); color: var(--ink-soft); margin-top: 22px; }
+.svc__sub .voice { color: var(--ink); font-size: 1.2em; }
+
+.svc__grid { list-style: none; padding: 0; margin: clamp(56px, 7vw, 96px) 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+/* The outer card takes the scroll entrance; the inner layer takes the pointer tilt. */
+.svc__card { position: relative; perspective: 900px; }
+.svc__tilt {
+  position: relative; height: 100%; padding: 12px 12px 26px; border-radius: 28px; overflow: hidden;
+  color: #fff; transform-style: preserve-3d;
+  /* Each service's own deep colour, lit softly from the top-left corner (same hue, lighter). */
+  background:
+    radial-gradient(120% 70% at 0% 0%, color-mix(in srgb, var(--bg) 70%, #fff 30%) 0%, transparent 60%),
+    var(--bg);
+  box-shadow: 0 40px 80px -40px color-mix(in srgb, var(--bg) 85%, #000);
+}
+/* A soft white glare that follows the pointer (set by JS through --gx/--gy). */
+.svc__glare {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .4s;
+  background: radial-gradient(40% 40% at var(--gx, 50%) var(--gy, 30%), rgba(255,255,255,.22), rgba(255,255,255,0));
+}
+.svc__card:hover .svc__glare { opacity: 1; }
+
+/* The artwork is always shown whole: a mock sized from the art box's height, centred. */
+/* Centred with grid (no translate), so the pointer parallax's x/y never knocks the art off-centre. */
+.svc__art {
+  position: relative; aspect-ratio: 1; border-radius: 18px; overflow: hidden; background: rgba(0, 0, 0, .22); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
+  display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center;
+}
+.svc__art > * { grid-area: 1 / 1; }
+.svc__art img, .svc__art video { display: block; height: auto; }
+
+.svc__browser { height: 60%; aspect-ratio: 16 / 11.2; border-radius: 8px; overflow: hidden; background: #fff; box-shadow: 0 24px 40px -20px rgba(0,0,0,.8); display: flex; flex-direction: column; }
+.svc__bar { display: flex; gap: 4px; padding: 6px 8px; background: #F0F0ED; flex: none; }
+.svc__bar i { width: 6px; height: 6px; border-radius: 50%; background: #D0D0CB; }
+.svc__shot { flex: 1; overflow: hidden; container-type: size; }
+.svc__shot img { width: 100%; transition: transform 7s cubic-bezier(.45, 0, .55, 1); }
+.svc__card:hover .svc__shot img { transform: translateY(calc(-100% + 100cqh)); }
+
+.svc__art .svc__print { height: 82%; width: auto; aspect-ratio: 4 / 5; border-radius: 6px; rotate: -3deg; box-shadow: 0 24px 40px -18px rgba(0,0,0,.85); }
+
+.svc__phone { height: 86%; aspect-ratio: 9 / 16.4; padding: 4px; border-radius: 18px; background: #0C0C0E; box-shadow: 0 24px 40px -18px rgba(0,0,0,.85), inset 0 0 0 1px rgba(255,255,255,.14); }
+.svc__phone video { width: 100%; height: 100% !important; object-fit: cover; border-radius: 14px; background: #000; }
+
+.svc__feed { height: 78%; display: grid; grid-template-columns: repeat(3, auto); grid-template-rows: 1fr 1fr; gap: 3px; }
+.svc__feed img { height: 100% !important; width: auto; aspect-ratio: 4 / 5; border-radius: 3px; }
+
+.svc__n { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 500; color: rgba(255,255,255,.78); font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.svc__name { position: relative; margin: 20px 10px 0; font-family: var(--f-display); font-weight: 600; font-size: 22px; letter-spacing: -0.03em; line-height: 1.15; }
+.svc__text { position: relative; margin: 10px 10px 0; font-size: 16px; line-height: 1.55; color: rgba(255,255,255,.92); }
+
+@media (max-width: 1080px) { .svc__grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .svc__grid { grid-template-columns: 1fr; } .svc__art { aspect-ratio: 4/3; } }
+@media (prefers-reduced-motion: reduce) { .svc__shot img { transition: none; } .svc__card:hover .svc__shot img { transform: none; } }

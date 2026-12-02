@@ -1,0 +1,65 @@
+<section class="ws grain" id="websites" aria-labelledby="ws-title">
+  <div class="wrap ws__head">
+    <h2 class="h-display" id="ws-title">Websites that<br>do the selling</h2>
+    <p class="ws__lead">Designed with the same eye as the posters, <span class="voice">built to load fast and bring in enquiries.</span></p>
+  </div>
+
+  <div class="wrap ws__cases">
+    @for (c of cases; track c.name; let i = $index) {
+      <article class="ws__case" [style.--i]="i" [style.--acc]="c.accent" [attr.aria-labelledby]="'ws-case-' + i">
+        <div class="ws__panel">
+          <div class="ws__stage">
+            <span class="ws__glow" aria-hidden="true"></span>
+            <div class="ws__frame">
+              <div class="ws__bar" aria-hidden="true"><i></i><i></i><i></i><span>{{ c.domain }}</span></div>
+              <!-- The full page scrolls itself while in view. Click or focus it to scroll the site yourself. -->
+              <div class="ws__view" tabindex="0" [attr.aria-label]="'Full page of the ' + c.name + ' website. Press Enter or click to scroll it yourself, Escape to stop.'">
+                <img [src]="c.page" [alt]="'The ' + c.name + ' website, full page'" loading="lazy" width="1200" [attr.height]="i === 0 ? 7632 : 7500">
+              </div>
+              <span class="ws__hint" aria-hidden="true"><span class="ws__mouse"></span><span class="ws__hint-off">Click to scroll the site</span><span class="ws__hint-on">Scrolling the site. Esc to stop</span></span>
+            </div>
+          </div>
+          <div class="ws__info">
+            <p class="ws__client">{{ c.client }}</p>
+            <h3 class="ws__name" [id]="'ws-case-' + i">{{ c.name }}</h3>
+            <p class="ws__what">{{ c.what }}</p>
+            <ul class="ws__chips" aria-label="Built with">@for (t of c.stack; track t) {<li>{{ t }}</li>}</ul>
+            <p class="ws__role"><span>Role</span>{{ c.role }}</p>
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+
+  <div class="wrap ws__more">
+    @for (p of side; track p.name) {
+      <article class="ws__small">
+        <div class="ws__mini" aria-hidden="true">
+          <div class="ws__bar ws__bar--sm"><i></i><i></i><i></i><span>{{ p.domain }}</span></div>
+          @if (p.mock === 'cms') {
+            <div class="mk mk--cms">
+              <aside><i></i><i></i><i></i><i></i><i></i></aside>
+              <div class="mk__main">
+                <div class="mk__kpis"><span>Orders<b>128</b></span><span>Tables<b>14/20</b></span><span>Menu<b>46</b></span></div>
+                <div class="mk__tables">@for (t of [1,2,3,4,5,6,7,8]; track t) {<i [class.on]="t % 3 !== 0">T{{ t }}</i>}</div>
+              </div>
+            </div>
+          } @else {
+            <div class="mk mk--wedding">
+              <span class="mk__arch"></span>
+              <small>Together with their families</small>
+              <b>Aanya <em>&amp;</em> Kabir</b>
+              <small>14 February, Udaipur</small>
+            </div>
+          }
+        </div>
+        <div class="ws__smallinfo">
+          <p class="ws__label">{{ p.label }}</p>
+          <h3>{{ p.name }}</h3>
+          <p>{{ p.what }}</p>
+          <ul class="ws__chips ws__chips--sm" aria-label="Built with">@for (t of p.stack; track t) {<li>{{ t }}</li>}</ul>
+        </div>
+      </article>
+    }
+  </div>
+</section>

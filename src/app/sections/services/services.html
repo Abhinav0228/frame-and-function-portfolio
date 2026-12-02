@@ -1,0 +1,35 @@
+<section class="svc" id="services" aria-labelledby="svc-title">
+  <div class="wrap">
+    <h2 class="svc__title h-display" id="svc-title">What I can<br>help you with</h2>
+    <p class="svc__sub">Hire one service or all four. <span class="voice">Everything comes out looking like it belongs together.</span></p>
+
+    <ul class="svc__grid">
+      @for (s of services; track s.title; let i = $index) {
+        <li class="svc__card" [style.--bg]="s.bg">
+          <div class="svc__tilt grain">
+            <span class="svc__glare" aria-hidden="true"></span>
+            <div class="svc__art" aria-hidden="true">
+              @switch (s.kind) {
+                @case ('web') {
+                  <!-- Hover scrolls the full Zippi page inside the browser. -->
+                  <div class="svc__browser"><span class="svc__bar"><i></i><i></i><i></i></span><div class="svc__shot"><img [src]="s.img[0]" alt="" loading="lazy" width="1200" height="7632"></div></div>
+                }
+                @case ('poster') {
+                  <img class="svc__print" [src]="s.img[0]" alt="" loading="lazy" width="720" height="900">
+                }
+                @case ('reel') {
+                  <div class="svc__phone"><video [src]="s.video" [poster]="s.img[0]" muted loop playsinline preload="none"></video></div>
+                }
+                @default {
+                  <div class="svc__feed">@for (f of s.img; track f) {<img [src]="f" alt="" loading="lazy" width="720" height="900">}</div>
+                }
+              }
+            </div>
+            <h3 class="svc__name"><span class="svc__n">0{{ i + 1 }}</span>{{ s.title }}</h3>
+            <p class="svc__text">{{ s.text }}</p>
+          </div>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

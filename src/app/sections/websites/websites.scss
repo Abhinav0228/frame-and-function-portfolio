@@ -1,0 +1,109 @@
+.ws { background: var(--dark); color: #fff; padding: clamp(100px, 12vw, 180px) 0 clamp(90px, 10vw, 150px); }
+.ws__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-bottom: clamp(48px, 6vw, 88px); }
+.ws__lead { font-size: clamp(17px, 1.5vw, 20px); color: var(--mist); max-width: 32ch; }
+.ws__lead .voice { display: block; margin-top: 4px; font-size: 1.35em; line-height: 1.15; color: #fff; }
+
+/* Case studies: big panels that stack as you scroll. */
+.ws__cases { display: grid; gap: 48px; }
+.ws__case { position: sticky; top: calc(92px + var(--i) * 18px); }
+.ws__panel {
+  display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: center;
+  padding: clamp(18px, 2.2vw, 32px); border-radius: 32px; transform-origin: 50% 0;
+  background: var(--dark-2); box-shadow: inset 0 0 0 1px var(--line-dark), 0 60px 120px -60px rgba(0,0,0,.9);
+}
+.ws__stage { position: relative; }
+/* The project's own accent as a soft light behind the browser (single hue to transparent). */
+.ws__glow {
+  position: absolute; inset: -14% -10%; z-index: 0; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--acc) 55%, transparent), transparent);
+  filter: blur(24px);
+}
+.ws__frame {
+  position: relative; z-index: 1; border-radius: 16px; overflow: hidden; background: #fff;
+  box-shadow: 0 40px 80px -40px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.08);
+}
+.ws__bar { display: flex; align-items: center; gap: 6px; padding: 11px 14px; background: #F0F0ED; border-bottom: 1px solid #E2E2DD; }
+.ws__bar i { width: 10px; height: 10px; border-radius: 50%; background: #D3D3CE; }
+.ws__bar span { margin-left: 12px; font-size: 12px; color: var(--ink-soft); background: #fff; padding: 3px 12px; border-radius: 999px; }
+/* The frame never captures the wheel by default: the page scrolls and the auto-scroll keeps going.
+   Click (or focus with the keyboard) to opt in to scrolling the site yourself. */
+.ws__view { aspect-ratio: 16 / 10; overflow: hidden; scrollbar-width: none; cursor: pointer; }
+.ws__frame.is-active .ws__view { overflow-y: auto; cursor: auto; }
+.ws__view::-webkit-scrollbar { display: none; }
+.ws__view img { display: block; width: 100%; height: auto; }
+.ws__view:focus-visible { outline-offset: -4px; outline-color: var(--acc); }
+
+.ws__hint {
+  position: absolute; left: 50%; bottom: 16px; translate: -50% 0; z-index: 2;
+  display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px 9px 12px; border-radius: 999px;
+  background: rgba(12,12,15,.78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  color: #fff; font-size: 14px; font-weight: 500; pointer-events: none;
+  opacity: .0; transform: translateY(6px); transition: opacity .35s, transform .35s var(--ease);
+}
+.ws__frame:hover .ws__hint, .ws__frame.is-active .ws__hint { opacity: 1; transform: none; }
+.ws__hint-on { display: none; }
+.ws__frame.is-active .ws__hint-on { display: inline; }
+.ws__frame.is-active .ws__hint-off { display: none; }
+.ws__frame.is-active { box-shadow: 0 40px 80px -40px rgba(0,0,0,.9), 0 0 0 2px var(--acc); }
+.ws__mouse { position: relative; width: 14px; height: 20px; border-radius: 8px; box-shadow: inset 0 0 0 1.5px #fff; }
+.ws__mouse::after { content: ''; position: absolute; left: 50%; top: 4px; width: 2px; height: 5px; margin-left: -1px; border-radius: 2px; background: #fff; animation: wheel 1.6s infinite; }
+@keyframes wheel { 60% { transform: translateY(5px); opacity: 0; } 100% { opacity: 0; } }
+
+.ws__client { font-size: 15px; font-weight: 500; color: var(--acc); }
+.ws__name { font-family: var(--f-display); font-weight: 600; font-size: clamp(42px, 5vw, 76px); letter-spacing: -0.055em; line-height: .95; margin-top: 12px; }
+.ws__what { margin-top: 18px; color: rgba(255,255,255,.72); max-width: 40ch; }
+.ws__chips { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.ws__chips li { padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 500; color: #fff; background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px var(--line-dark); }
+.ws__role { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line-dark); font-size: 15px; color: #fff; display: flex; gap: 14px; }
+.ws__role span { color: var(--mist); }
+
+/* Secondary row: a product and a template, smaller. */
+.ws__more { margin-top: clamp(64px, 8vw, 110px); display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.ws__small { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: center; padding: 16px; border-radius: 24px; background: var(--dark-2); box-shadow: inset 0 0 0 1px var(--line-dark); }
+.ws__mini { border-radius: 12px; overflow: hidden; background: #fff; }
+.ws__bar--sm { padding: 7px 10px; }
+.ws__bar--sm i { width: 7px; height: 7px; }
+.ws__bar--sm span { font-size: 10px; margin-left: 6px; padding: 2px 8px; }
+.ws__label { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 500; color: #fff; background: rgba(255,255,255,.08); }
+.ws__smallinfo h3 { margin-top: 12px; font-size: 24px; font-weight: 600; letter-spacing: -0.035em; }
+.ws__smallinfo > p:not(.ws__label) { margin-top: 8px; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,.66); }
+.ws__chips--sm { margin-top: 14px; }
+.ws__chips--sm li { font-size: 13px; padding: 4px 11px; }
+
+@media (hover: none) { .ws__hint { display: none; } }
+
+@media (max-width: 1100px) {
+  .ws__more { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .ws__case { position: static; }
+  .ws__panel { grid-template-columns: 1fr; }
+  .ws__view { aspect-ratio: 4 / 5; }
+}
+@media (max-width: 560px) {
+  .ws__small { grid-template-columns: 1fr; }
+}
+
+/* Drawn previews for projects without a screenshot yet. */
+/* Drawn previews for the product and the template. Sized in container units (cqw = 1% of the
+   mini frame's width) so they scale down cleanly instead of clipping. */
+.ws__mini { container-type: inline-size; }
+.mk { aspect-ratio: 16/10; position: relative; overflow: hidden; }
+
+.mk--cms { display: grid; grid-template-columns: 15% 1fr; background: #F4FBF7; }
+.mk--cms aside { background: #13392A; display: grid; align-content: start; gap: 2.4cqw; padding: 4cqw 3cqw; }
+.mk--cms aside i { height: 2.2cqw; border-radius: 1cqw; background: rgba(255,255,255,.18); }
+.mk--cms aside i:first-child { background: #5EE0A8; }
+.mk__main { padding: 4cqw; display: grid; gap: 3.4cqw; align-content: start; }
+.mk__kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.2cqw; }
+.mk__kpis span { min-width: 0; background: #fff; border-radius: 2.4cqw; padding: 2cqw 2.4cqw; font-size: 2.6cqw; line-height: 1.3; color: #4B6B5D; box-shadow: 0 6px 16px -10px rgba(0,60,30,.3); }
+.mk__kpis b { display: block; font-weight: 600; font-family: var(--f-display); font-size: 5cqw; line-height: 1.1; color: #13392A; }
+.mk__tables { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.2cqw; }
+.mk__tables i { aspect-ratio: 1.6; border-radius: 2.2cqw; display: grid; place-items: center; font-style: normal; font-weight: 700; font-size: 2.6cqw; background: #E1EEE7; color: #6E8B7E; }
+.mk__tables i.on { background: #1F9D6B; color: #fff; }
+
+.mk--wedding { background: #F8EEE7; display: grid; place-content: center; justify-items: center; text-align: center; gap: 1.6cqw; color: #6B2340; }
+.mk__arch { position: absolute; width: 46%; height: 88%; bottom: -4%; border-radius: 999px 999px 0 0; border: 1.5px solid rgba(194, 65, 107, .35); }
+.mk--wedding small { font-size: 2.8cqw; letter-spacing: .02em; color: #9B5A70; position: relative; }
+.mk--wedding b { font-family: var(--f-voice); font-weight: 400; font-size: 9cqw; line-height: 1; position: relative; }
+.mk--wedding em { color: #C2416B; }
