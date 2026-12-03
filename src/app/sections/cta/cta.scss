@@ -1,0 +1,21 @@
+.cta { background: var(--paper); }
+/* One flat block of the brand accent: no blobs, no gradient. */
+.cta__panel { background: var(--accent); color: #fff; padding: clamp(100px, 13vw, 190px) 0; }
+.cta__in { display: grid; justify-items: center; text-align: center; }
+.cta__logo { width: 72px; height: 72px; border-radius: 18px; margin-bottom: 34px; box-shadow: 0 20px 40px -18px rgba(0,0,0,.45); }
+.cta__title {
+  font-family: var(--f-display); font-weight: 600; font-size: clamp(48px, 8.4vw, 136px); line-height: .92; letter-spacing: -0.065em;
+}
+.cta__title .voice { font-weight: 400; letter-spacing: -0.02em; }
+.cta__lead { margin-top: 28px; max-width: 50ch; font-size: clamp(17px, 1.4vw, 20px); color: rgba(255,255,255,.9); }
+.cta__actions { margin-top: 44px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; }
+.cta__big {
+  display: inline-grid; place-items: center; padding: 22px 38px; border-radius: 999px;
+  background: #fff; color: var(--ink); text-decoration: none;
+  font-family: var(--f-display); font-weight: 600; font-size: clamp(17px, 1.5vw, 20px); letter-spacing: -0.02em;
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 40, .5);
+}
+.cta__ghost { --fg: #fff; }
+/* The global focus ring is cobalt, which would vanish on this panel. */
+.cta a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+@media (max-width: 560px) { .cta__ghost { font-size: 15px; padding: 14px 20px; } }

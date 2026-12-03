@@ -1,0 +1,32 @@
+<footer class="ft grain">
+  <div class="wrap">
+    <div class="ft__cols">
+      <p class="ft__about">
+        <img class="ft__logo" [src]="site.logo" width="56" height="56" alt="{{ site.studio }} logo">
+        <span class="voice">Design and code, under one roof.</span>
+        {{ site.studio }} is the studio of {{ site.name }} {{ site.surname }}, based in {{ site.city }} and working with businesses anywhere.
+        <a class="ft__mail" [href]="'mailto:' + site.email">{{ site.email }}</a>
+      </p>
+      <nav aria-label="Footer sections">
+        <h3>Explore</h3>
+        <a href="#services" (click)="go($event, '#services')">Services</a>
+        <a href="#process" (click)="go($event, '#process')">Process</a>
+        <a href="#archive" (click)="go($event, '#archive')">Posters</a>
+        <a href="#reels" (click)="go($event, '#reels')">Reels</a>
+        <a href="#websites" (click)="go($event, '#websites')">Websites</a>
+      </nav>
+      <nav aria-label="Contact">
+        <h3>Connect</h3>
+        <a [href]="site.instagram" target="_blank" rel="noopener">Instagram</a>
+        <a [href]="site.whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+        <a [href]="'mailto:' + site.email">Email</a>
+        <a [href]="site.github" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+    <p class="ft__word" aria-hidden="true">Frame <span>&amp;</span> Function</p>
+    <div class="ft__base">
+      <span>&copy; {{ year }} {{ site.name }} {{ site.surname }}</span>
+      <a href="#top" (click)="go($event, '#top')">Back to top</a>
+    </div>
+  </div>
+</footer>

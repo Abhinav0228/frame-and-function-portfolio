@@ -1,0 +1,23 @@
+.ft { background: var(--dark); color: #fff; padding: clamp(70px, 9vw, 120px) 0 28px; overflow: hidden; }
+.ft__cols { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
+.ft__cols > * { min-width: 0; }
+.ft nav a { overflow-wrap: anywhere; }
+.ft__about { max-width: 36ch; color: rgba(255,255,255,.66); }
+.ft__logo { width: 56px; height: 56px; margin-bottom: 18px; }
+.ft__about .voice { display: block; font-size: clamp(24px, 7vw, 30px); line-height: 1.1; color: #fff; margin-bottom: 12px; }
+.ft nav { display: grid; align-content: start; gap: 8px; }
+.ft h3 { font-family: var(--f-display); font-size: 15px; font-weight: 500; color: var(--mist); margin: 0 0 6px; }
+.ft nav a { text-decoration: none; font-weight: 500; width: fit-content; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size .35s var(--ease); }
+.ft nav a:hover { background-size: 100% 1.5px; }
+.ft__word {
+  margin-top: clamp(60px, 8vw, 110px);
+  font-family: var(--f-display); font-weight: 600; font-size: clamp(40px, 12.2vw, 178px); line-height: .9; letter-spacing: -0.075em; white-space: nowrap;
+  /* A huge low-contrast wordmark: present, but quiet. (An outline showed the variable font's overlapping contours.) */
+  color: rgba(255, 255, 255, .13);
+}
+.ft__word span { font-family: var(--f-voice); font-style: italic; font-weight: 400; letter-spacing: -0.02em; color: var(--accent-soft); }
+.ft__base { margin-top: 28px; display: flex; justify-content: space-between; font-size: 14px; color: var(--mist); }
+.ft__base a { text-decoration: none; }
+@media (max-width: 760px) { .ft__cols { grid-template-columns: 1fr 1fr; gap: 32px 20px; } .ft__about { grid-column: 1 / -1; } }
+
+.ft__mail { display: block; margin-top: 14px; color: #fff; font-weight: 600; white-space: nowrap; width: fit-content; }
